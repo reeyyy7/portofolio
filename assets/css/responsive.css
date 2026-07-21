@@ -1,0 +1,244 @@
+@media (max-width:992px){
+
+    .skills-wrapper{
+        grid-template-columns:1fr;
+    }
+
+    .skills-right{
+        margin-top:50px;
+    }
+
+    .timeline-item{
+        padding-left:60px;
+    }
+
+    .timeline::before{
+        left:20px;
+    }
+
+    .timeline-dot{
+        left:7px;
+    }
+
+    .education-grid{
+        grid-template-columns:1fr;
+    }
+
+    .contact-grid{
+        grid-template-columns:1fr;
+    }
+
+    .footer{
+        text-align:center;
+    }
+
+    .footer .col-lg-3,
+    .footer .col-lg-4{
+        margin-top:40px;
+    }
+
+}
+/* tablet */
+@media (max-width:768px){
+
+.hero-grid{
+
+    display:flex;
+    flex-direction:column-reverse;
+
+    align-items:center;
+
+    text-align:center;
+
+    gap:50px;
+
+}
+
+.hero-left,
+.hero-right{
+
+width:100%;
+max-width:100%;
+
+}
+
+.hero-right img{
+
+width:250px;
+
+margin:auto;
+
+display:block;
+
+}
+
+.hero-left h1{
+
+font-size:42px;
+
+}
+
+.hero-left h2{
+
+font-size:28px;
+
+}
+
+.hero-button{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+gap:15px;
+
+flex-wrap:wrap;
+
+}
+
+.project-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.project-card{
+
+width:100%;
+
+}
+
+.contact-card{
+
+width:100%;
+
+}
+
+.footer-links{
+
+justify-content:center;
+
+flex-wrap:wrap;
+
+}
+
+.info-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.feature-grid{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+/* mobile */
+@media (max-width:576px){
+
+.hero{
+
+padding:100px 20px 60px;
+
+}
+
+.hero-left h1{
+
+font-size:34px;
+
+}
+
+.hero-left h2{
+
+font-size:24px;
+
+}
+
+.hero-left p{
+
+font-size:15px;
+
+line-height:1.8;
+
+}
+
+.hero-right img{
+
+width:200px;
+
+}
+
+.section{
+
+padding:70px 20px;
+
+}
+
+}
+
+/* small mobile */
+@media (max-width:420px){
+
+.hero-left h1{
+
+font-size:30px;
+
+}
+
+.hero-right img{
+
+width:170px;
+
+}
+
+.btn-primary,
+.btn-outline{
+
+padding:14px 28px;
+
+font-size:15px;
+
+}
+
+.tech{
+
+justify-content:center;
+
+}
+
+}
+
+img{
+
+max-width:100%;
+
+height:auto;
+
+}
+
+.preview{
+
+width:100%;
+
+height:auto;
+
+border-radius:20px;
+
+}
+
+.tech{
+
+display:flex;
+
+flex-wrap:wrap;
+
+justify-content:center;
+
+gap:12px;
+
+}
