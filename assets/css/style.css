@@ -55,7 +55,7 @@ body{
 .hero h1{
 
     font-size:60px;
-
+    color:#FFFFFF;
     font-weight:700;
 
 }
@@ -232,6 +232,7 @@ z-index:10;
 
 .hero-tag{
 
+    color:#FFFFFF;
     display:inline-block;
 
     padding:10px 20px;
