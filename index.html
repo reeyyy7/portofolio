@@ -1,1001 +1,770 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="id">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Rehadian Teja Sukmana Putra | Portfolio</title>
+<title>Rehadian Teja Sukmana Putra | Full Stack Web Developer</title>
+<meta name="description" content="Portofolio Rehadian Teja Sukmana Putra — Full Stack Web Developer, spesialis Sistem Informasi Rumah Sakit (SIMRS), website instansi, dan aplikasi berbasis PHP, MySQL & WordPress.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a1119;
+  --bg-alt:#0d1622;
+  --panel:#101c2b;
+  --panel-2:#0c1622;
+  --border:#1e3145;
+  --border-soft:#16273a;
+  --cyan:#4fd8c4;
+  --cyan-dim:rgba(79,216,196,.14);
+  --amber:#f2a93b;
+  --amber-dim:rgba(242,169,59,.14);
+  --rose:#ff6b6b;
+  --text:#e8edf3;
+  --muted:#8398ad;
+  --muted-2:#5a6f84;
+  --mono:'Space Mono', 'Courier New', monospace;
+  --sans:'Plus Jakarta Sans', -apple-system, sans-serif;
+  --radius:2px;
+  --maxw:1160px;
+}
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+*{margin:0;padding:0;box-sizing:border-box;}
 
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+html{scroll-behavior:smooth;}
 
-<link rel="stylesheet"
-href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important;}
+}
 
-<link rel="stylesheet" href="assets/css/style.css">
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
 
-<link rel="stylesheet" href="assets/css/responsive.css">
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(79,216,196,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(79,216,196,.035) 1px, transparent 1px);
+  background-size: 42px 42px;
+  pointer-events:none;
+  z-index:0;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 0%, transparent 70%);
+}
 
-<link
-rel="stylesheet"
-href="https://unpkg.com/aos@2.3.4/dist/aos.css"
-/>
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px; position:relative; z-index:1;}
 
+a{color:inherit; text-decoration:none;}
+ul{list-style:none;}
+img{max-width:100%; display:block;}
+
+h1,h2,h3,h4{font-weight:700; letter-spacing:-0.01em; line-height:1.15;}
+
+::selection{background:var(--cyan); color:#031510;}
+
+:focus-visible{outline:2px solid var(--cyan); outline-offset:3px;}
+
+/* ---------- eyebrow / path label ---------- */
+.eyebrow{
+  font-family:var(--mono);
+  font-size:12.5px;
+  letter-spacing:.04em;
+  color:var(--cyan);
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  margin-bottom:14px;
+}
+.eyebrow::before{content:"";width:16px;height:1px;background:var(--cyan); opacity:.6;}
+
+.section-head{margin-bottom:52px;}
+.section-head h2{font-size:clamp(28px,3.6vw,40px); color:var(--text);}
+.section-head.center{text-align:center;}
+.section-head.center .eyebrow{justify-content:center;}
+.section-head.center .eyebrow::before{display:none;}
+
+section{position:relative; padding:120px 0; border-bottom:1px solid var(--border-soft);}
+
+/* ---------- pulse dot ---------- */
+.pulse-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--cyan);
+  position:relative;
+  flex-shrink:0;
+}
+.pulse-dot::after{
+  content:"";
+  position:absolute; inset:-5px;
+  border-radius:50%;
+  border:1px solid var(--cyan);
+  animation:pulseRing 2.2s ease-out infinite;
+}
+@keyframes pulseRing{
+  0%{transform:scale(.5); opacity:.9;}
+  100%{transform:scale(1.9); opacity:0;}
+}
+
+/* ---------- reveal on scroll ---------- */
+.reveal{opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease;}
+.reveal.in-view{opacity:1; transform:translateY(0);}
+
+/* ================= NAVBAR ================= */
+.navbar{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  background:rgba(9,15,22,.78);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border-soft);
+  transition:border-color .3s ease;
+}
+.nav-inner{
+  max-width:var(--maxw); margin:0 auto; padding:0 28px;
+  height:68px; display:flex; align-items:center; justify-content:space-between;
+}
+.brand{
+  font-family:var(--mono); font-weight:700; font-size:16px; color:var(--text);
+  display:flex; align-items:center; gap:8px;
+}
+.brand .dim{color:var(--muted-2);}
+.brand .dot-blink{color:var(--cyan); animation:blink 1.2s step-end infinite;}
+@keyframes blink{50%{opacity:0;}}
+
+.nav-links{display:flex; align-items:center; gap:2px;}
+.nav-links a{
+  font-family:var(--mono); font-size:13px; color:var(--muted);
+  padding:8px 16px; border-radius:var(--radius); transition:color .2s ease;
+}
+.nav-links a:hover{color:var(--cyan);}
+.nav-toggle{display:none; background:none; border:1px solid var(--border); color:var(--text); width:38px; height:38px; font-size:16px; cursor:pointer;}
+
+/* ================= HERO ================= */
+.hero{
+  min-height:100vh;
+  display:flex; align-items:center;
+  padding:130px 0 80px;
+  border-bottom:1px solid var(--border-soft);
+}
+.hero-grid{
+  display:grid; grid-template-columns:1fr 360px; gap:64px; align-items:center;
+}
+.hero-kicker{
+  font-family:var(--mono); font-size:13px; color:var(--cyan);
+  display:flex; align-items:center; gap:10px; margin-bottom:22px;
+}
+.hero h1{
+  font-size:clamp(38px,5.4vw,64px);
+  color:var(--text);
+  margin-bottom:18px;
+}
+.hero h1 span{color:var(--cyan);}
+.role-line{
+  font-family:var(--mono); font-size:clamp(16px,2vw,20px); color:var(--amber);
+  min-height:28px; margin-bottom:24px;
+}
+.role-line .cursor{display:inline-block; width:9px; background:var(--amber); margin-left:2px; animation:blink .9s step-end infinite;}
+.hero p.lead{
+  color:var(--muted); font-size:16.5px; max-width:520px; margin-bottom:36px;
+}
+.btn-row{display:flex; gap:14px; flex-wrap:wrap;}
+.btn{
+  font-family:var(--mono); font-size:13.5px; letter-spacing:.02em;
+  padding:14px 26px; border-radius:var(--radius);
+  display:inline-flex; align-items:center; gap:10px;
+  transition:all .2s ease; cursor:pointer; border:1px solid transparent;
+}
+.btn-solid{background:var(--cyan); color:#04231d; font-weight:700;}
+.btn-solid:hover{background:#6fe6d4; transform:translateY(-2px);}
+.btn-ghost{border-color:var(--border); color:var(--text);}
+.btn-ghost:hover{border-color:var(--cyan); color:var(--cyan); transform:translateY(-2px);}
+
+/* status / id card */
+.id-card{
+  background:linear-gradient(180deg, var(--panel), var(--panel-2));
+  border:1px solid var(--border);
+  padding:0;
+  position:relative;
+  overflow:hidden;
+}
+.id-card::before{
+  content:"";
+  position:absolute; top:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg, var(--cyan), var(--amber));
+}
+.id-photo{
+  aspect-ratio:1/1; width:100%; overflow:hidden;
+  border-bottom:1px solid var(--border);
+  background:radial-gradient(circle at 50% 20%, #16283a, #0a1119);
+}
+.id-photo img{width:100%; height:100%; object-fit:cover;}
+.id-body{padding:22px 24px 26px;}
+.id-row{
+  display:flex; justify-content:space-between; align-items:baseline;
+  padding:9px 0; border-bottom:1px dashed var(--border-soft);
+  font-family:var(--mono); font-size:12.5px;
+}
+.id-row:last-child{border-bottom:none;}
+.id-row .k{color:var(--muted-2); letter-spacing:.03em;}
+.id-row .v{color:var(--text); text-align:right;}
+.id-status{
+  display:flex; align-items:center; gap:9px;
+  font-family:var(--mono); font-size:12.5px; color:var(--cyan);
+}
+
+.scroll-cue{
+  position:absolute; bottom:34px; left:50%; transform:translateX(-50%);
+  font-family:var(--mono); font-size:11px; color:var(--muted-2);
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+}
+.scroll-cue .line{width:1px; height:34px; background:linear-gradient(var(--cyan), transparent); animation:scrollLine 1.8s ease-in-out infinite;}
+@keyframes scrollLine{0%{opacity:0; transform:scaleY(.3); transform-origin:top;} 50%{opacity:1; transform:scaleY(1); transform-origin:top;} 100%{opacity:0; transform:scaleY(.3); transform-origin:bottom;}}
+
+/* ================= ABOUT ================= */
+.about-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:70px; align-items:start;}
+.about-text p{color:var(--muted); margin-bottom:18px; font-size:16px;}
+.about-text p strong{color:var(--text); font-weight:600;}
+
+.metric-grid{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border);}
+.metric{background:var(--panel); padding:26px 22px; position:relative;}
+.metric::before{content:"";position:absolute; top:0; left:0; width:22px; height:2px; background:var(--cyan);}
+.metric h3{font-family:var(--mono); font-size:32px; color:var(--text);}
+.metric span{color:var(--muted); font-size:13px;}
+
+/* ================= PROJECTS ================= */
+.project-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:24px;}
+.pcard{
+  background:var(--panel); border:1px solid var(--border);
+  display:flex; flex-direction:column; transition:border-color .25s ease, transform .25s ease;
+}
+.pcard:hover{border-color:var(--cyan); transform:translateY(-4px);}
+.pcard-media{aspect-ratio:16/10; overflow:hidden; border-bottom:1px solid var(--border); background:#0c1622;}
+.pcard-media img{width:100%; height:100%; object-fit:cover; transition:transform .4s ease;}
+.pcard:hover .pcard-media img{transform:scale(1.05);}
+.pcard-body{padding:24px; display:flex; flex-direction:column; gap:14px; flex:1;}
+.pcard-top{display:flex; justify-content:space-between; align-items:center; font-family:var(--mono); font-size:11px; color:var(--muted-2);}
+.pcard-top .status{display:flex; align-items:center; gap:6px; color:var(--cyan);}
+.pcard-top .status i{width:5px; height:5px; border-radius:50%; background:var(--cyan); display:inline-block;}
+.pcard h3{font-size:19px; color:var(--text);}
+.pcard p{color:var(--muted); font-size:14.5px; flex:1;}
+.badges{display:flex; flex-wrap:wrap; gap:7px;}
+.badges span{
+  font-family:var(--mono); font-size:10.5px; color:var(--amber);
+  border:1px solid rgba(242,169,59,.35); background:var(--amber-dim);
+  padding:4px 9px; border-radius:20px;
+}
+.pcard-foot{display:flex; justify-content:space-between; align-items:center; padding-top:6px; border-top:1px solid var(--border-soft);}
+.pcard-foot small{font-family:var(--mono); color:var(--muted-2); font-size:11.5px;}
+.pcard-foot a{font-family:var(--mono); font-size:12px; color:var(--cyan); display:flex; align-items:center; gap:6px;}
+.pcard-foot a:hover{gap:9px;}
+
+/* ================= SKILLS ================= */
+.skills-wrap{display:grid; grid-template-columns:1.15fr .85fr; gap:70px;}
+.skill-group h3{
+  font-family:var(--mono); font-size:13px; color:var(--amber); letter-spacing:.04em;
+  margin-bottom:22px; padding-bottom:10px; border-bottom:1px solid var(--border-soft);
+}
+.skill-group{margin-bottom:38px;}
+.skill{margin-bottom:18px;}
+.skill-info{display:flex; justify-content:space-between; margin-bottom:8px; font-size:14px;}
+.skill-info .val{font-family:var(--mono); color:var(--cyan); font-size:12.5px;}
+.meter{height:5px; background:var(--border-soft); position:relative; overflow:hidden;}
+.meter-fill{height:100%; width:0; background:linear-gradient(90deg, var(--cyan), var(--amber)); transition:width 1.1s cubic-bezier(.2,.8,.2,1);}
+
+.tech-stack{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border); align-content:start;}
+.tech-tile{background:var(--panel); padding:20px; display:flex; align-items:center; gap:12px; font-size:14px;}
+.tech-tile .ic{font-size:18px;}
+
+/* ================= EXPERIENCE ================= */
+.timeline{position:relative; padding-left:38px;}
+.timeline::before{
+  content:""; position:absolute; left:5px; top:6px; bottom:6px; width:1px;
+  background:linear-gradient(var(--cyan), var(--border-soft) 90%);
+}
+.t-item{position:relative; padding-bottom:56px;}
+.t-item:last-child{padding-bottom:0;}
+.t-dot{position:absolute; left:-38px; top:4px; width:11px; height:11px; border-radius:50%; background:var(--bg); border:2px solid var(--cyan);}
+.t-item.past .t-dot{border-color:var(--muted-2);}
+.t-year{font-family:var(--mono); font-size:12.5px; color:var(--cyan); display:block; margin-bottom:8px;}
+.t-item.past .t-year{color:var(--muted-2);}
+.t-item h3{font-size:21px; margin-bottom:4px;}
+.t-item h4{font-size:14.5px; color:var(--muted); font-weight:500; margin-bottom:14px;}
+.t-item p.desc{color:var(--muted); font-size:14.5px; margin-bottom:16px; max-width:600px;}
+.t-tags{display:flex; flex-wrap:wrap; gap:9px;}
+.t-tags li{
+  font-family:var(--mono); font-size:12px; color:var(--text);
+  background:var(--panel); border:1px solid var(--border); padding:6px 12px;
+}
+
+/* ================= EDUCATION ================= */
+.edu-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+.edu-card{background:var(--panel); border:1px solid var(--border); padding:32px; position:relative;}
+.edu-card .edu-year{font-family:var(--mono); font-size:12px; color:var(--amber); display:block; margin-bottom:16px;}
+.edu-card h3{font-size:19px; margin-bottom:6px;}
+.edu-card h4{font-size:14px; color:var(--cyan); font-weight:600; margin-bottom:14px;}
+.edu-card p{color:var(--muted); font-size:14px;}
+
+/* ================= CONTACT ================= */
+.contact-inner{text-align:center; max-width:640px; margin:0 auto 60px;}
+.contact-inner p{color:var(--muted); font-size:16px;}
+.contact-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:1px; background:var(--border); margin-bottom:44px;}
+.ccard{background:var(--panel); padding:28px 16px; text-align:center; transition:background .2s ease;}
+.ccard:hover{background:var(--panel-2);}
+.ccard i{font-size:20px; color:var(--cyan); margin-bottom:12px;}
+.ccard h4{font-family:var(--mono); font-size:11.5px; color:var(--muted-2); letter-spacing:.04em; margin-bottom:6px; text-transform:uppercase;}
+.ccard p{font-size:13px; color:var(--text); word-break:break-word;}
+.contact-btns{display:flex; justify-content:center; gap:16px; flex-wrap:wrap;}
+
+/* ================= FOOTER ================= */
+.footer{padding:60px 0 30px;}
+.footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1.2fr; gap:50px; margin-bottom:40px;}
+.footer-logo{font-family:var(--mono); font-size:22px; color:var(--cyan); margin-bottom:8px;}
+.footer h5{font-family:var(--mono); font-size:13px; color:var(--muted); font-weight:400; margin-bottom:16px;}
+.footer-col p{color:var(--muted-2); font-size:14px;}
+.footer-col h4{font-family:var(--mono); font-size:12px; color:var(--muted); letter-spacing:.04em; margin-bottom:16px;}
+.footer-menu li{margin-bottom:10px;}
+.footer-menu a{color:var(--muted-2); font-size:14px; transition:color .2s ease;}
+.footer-menu a:hover{color:var(--cyan);}
+.footer-col .contact-line{display:flex; align-items:center; gap:10px; color:var(--muted-2); font-size:13.5px; margin-bottom:12px;}
+.footer-col .contact-line i{color:var(--cyan); width:16px;}
+.footer-bottom{border-top:1px solid var(--border-soft); padding-top:24px; text-align:center; font-family:var(--mono); font-size:12px; color:var(--muted-2);}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width:991px){
+  .hero-grid{grid-template-columns:1fr; gap:48px;}
+  .id-card{max-width:380px;}
+  .about-grid{grid-template-columns:1fr; gap:40px;}
+  .project-grid{grid-template-columns:1fr 1fr;}
+  .skills-wrap{grid-template-columns:1fr; gap:40px;}
+  .edu-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr; gap:32px;}
+  .contact-grid{grid-template-columns:repeat(3,1fr);}
+}
+@media (max-width:768px){
+  .nav-links{
+    position:fixed; top:68px; left:0; right:0; bottom:0;
+    background:var(--bg); flex-direction:column; align-items:flex-start;
+    padding:24px 28px; gap:4px; border-top:1px solid var(--border-soft);
+    transform:translateX(100%); transition:transform .3s ease;
+  }
+  .nav-links.open{transform:translateX(0);}
+  .nav-links a{width:100%; padding:14px 0; border-bottom:1px solid var(--border-soft);}
+  .nav-toggle{display:block;}
+  section{padding:80px 0;}
+  .project-grid{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:repeat(2,1fr);}
+}
+</style>
 </head>
 
 <body id="home">
-<div class="mouse-glow"></div>
-<!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top custom-navbar">
-    <div class="container">
 
-        <a class="navbar-brand fw-bold" href="#">
-            Rey.dev
-        </a>
-
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-            data-bs-target="#menu">
-
-            <span class="navbar-toggler-icon"></span>
-
-        </button>
-
-        <div class="collapse navbar-collapse" id="menu">
-
-            <ul class="navbar-nav ms-auto">
-
-                <li class="nav-item">
-                    <a class="nav-link" href="#home">Home</a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="#about">About</a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="#project">Projects</a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="#skills">Skills</a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="#experience">Experience</a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="#education">Education</a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="#contact">Contact</a>
-                </li>
-
-            </ul>
-
-        </div>
-
-    </div>
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a class="brand" href="#home">rehadian<span class="dim">.dev</span><span class="dot-blink">_</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Buka menu"><i class="fa-solid fa-bars"></i></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">home</a></li>
+      <li><a href="#about">about</a></li>
+      <li><a href="#project">projects</a></li>
+      <li><a href="#skills">skills</a></li>
+      <li><a href="#experience">experience</a></li>
+      <li><a href="#education">education</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+  </div>
 </nav>
 
-<!-- Hero -->
+<!-- ================= HERO ================= -->
 <section class="hero">
-
-    <div class="container">
-
-        <div class="row align-items-center">
-
-            <div class="col-lg-6">
-
-                <span class="hero-tag">
-                    👋 Hello, I'm
-                </span>
-
-                <h1>Rehadian Teja<br>Sukmana Putra</h1>
-
-                <h3><span id="typing"></span></h3>
-
-                <p>
-                    Saya merupakan seorang Full Stack Web Developer
-yang berpengalaman membangun Sistem Informasi Rumah Sakit,
-Website Instansi Pemerintah, Website Organisasi,
-serta aplikasi berbasis PHP, MySQL, JavaScript
-dan WordPress.
-                </p>
-
-                <a href="#project" class="btn btn-primary me-2">
-                    View Project
-                </a>
-
-                <a href="assets/CV Rehadian.pdf"
-               target="_blank" class="btn btn-outline-light">
-                    Download CV
-                </a>
-
-            </div>
-
-            <div class="col-lg-6">
-
-                <div class="hero-image">
-
-                    <img src="assets/img/foto.png"
-                    class="hero-img">
-                </div>
-
-            </div>
-
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-kicker"><span class="pulse-dot"></span> SISTEM AKTIF &mdash; TERBUKA UNTUK KOLABORASI</div>
+        <h1>Rehadian Teja<br>Sukmana <span>Putra.</span></h1>
+        <div class="role-line"><span id="typing"></span><span class="cursor"></span></div>
+        <p class="lead">
+          Full Stack Web Developer yang membangun Sistem Informasi Rumah Sakit, website instansi
+          pemerintah, dan website organisasi &mdash; dengan PHP, MySQL, JavaScript, dan WordPress.
+        </p>
+        <div class="btn-row">
+          <a href="#project" class="btn btn-solid"><i class="fa-solid fa-diagram-project"></i> Lihat Project</a>
+          <a href="assets/CV Rehadian.pdf" target="_blank" class="btn btn-ghost"><i class="fa-solid fa-download"></i> Download CV</a>
         </div>
+      </div>
 
+      <div class="id-card reveal">
+        <div class="id-photo"><img src="assets/img/foto.png" alt="Foto Rehadian Teja Sukmana Putra"></div>
+        <div class="id-body">
+          <div class="id-status"><span class="pulse-dot"></span> STATUS: AVAILABLE</div>
+          <div class="id-row"><span class="k">ROLE</span><span class="v">Full Stack Developer</span></div>
+          <div class="id-row"><span class="k">FOCUS</span><span class="v">SIMRS &amp; Web Systems</span></div>
+          <div class="id-row"><span class="k">PENGALAMAN</span><span class="v">4+ tahun</span></div>
+          <div class="id-row"><span class="k">LOKASI</span><span class="v">Sampang, Jawa Timur</span></div>
+        </div>
+      </div>
     </div>
-
-<div class="scroll-down">
-
-    <i class="fa-solid fa-computer-mouse"></i>
-
-        <p>Scroll Down</p>
-
-</div>
-
+  </div>
+  <div class="scroll-cue"><span class="line"></span>SCROLL</div>
 </section>
 
 <!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <div class="eyebrow">~/about</div>
+        <h2 style="margin-bottom:24px;">Mengenal Saya</h2>
+        <p>
+          Saya adalah <strong>Full Stack Web Developer</strong> yang berpengalaman mengembangkan
+          Sistem Informasi Rumah Sakit (SIMRS), aplikasi kepegawaian, website organisasi, serta
+          berbagai aplikasi berbasis PHP, MySQL, JavaScript, Bootstrap, dan WordPress.
+        </p>
+        <p>
+          Saya memiliki pengalaman dalam analisis sistem, perancangan database, pengembangan
+          aplikasi, maintenance server, hingga implementasi sistem di lingkungan rumah sakit.
+        </p>
+      </div>
 
-<section id="about" class="about" >
-
-    <div class="container">
-
-        <div class="row">
-
-            <div class="col-lg-6">
-
-                <h5 class="section-title">
-                    ABOUT ME
-                </h5>
-
-                <h2>
-                    Mengenal Saya
-                </h2>
-
-                <p>
-
-Saya adalah seorang Full Stack Web Developer yang berpengalaman
-mengembangkan Sistem Informasi Rumah Sakit (SIMRS), aplikasi
-kepegawaian, website organisasi, serta berbagai aplikasi berbasis
-PHP, MySQL, JavaScript, Bootstrap dan WordPress.
-
-                </p>
-
-                <p>
-
-Saya memiliki pengalaman dalam analisis sistem, perancangan database,
-pengembangan aplikasi, maintenance server, hingga implementasi sistem
-di lingkungan rumah sakit.
-
-                </p>
-
-            </div>
-
-            <div class="col-lg-6">
-
-                <div class="about-box">
-
-                    <div class="item">
-
-                        <h2>4+</h2>
-
-                        <span>Tahun Pengalaman</span>
-
-                    </div>
-
-                    <div class="item">
-
-                        <h2>10+</h2>
-
-                        <span>Project Selesai</span>
-
-                    </div>
-
-                    <div class="item">
-
-                        <h2>8+</h2>
-
-                        <span>Teknologi</span>
-
-                    </div>
-
-                    <div class="item">
-
-                        <h2>100%</h2>
-
-                        <span>Problem Solving</span>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
+      <div class="metric-grid reveal">
+        <div class="metric"><h3>4+</h3><span>Tahun Pengalaman</span></div>
+        <div class="metric"><h3>10+</h3><span>Project Selesai</span></div>
+        <div class="metric"><h3>8+</h3><span>Teknologi</span></div>
+        <div class="metric"><h3>100%</h3><span>Problem Solving</span></div>
+      </div>
     </div>
-
+  </div>
 </section>
 
 <!-- ================= PROJECT ================= -->
-
-<section class="projects" id="project">
-
-<div class="container">
-
-<h5 class="section-title text-center">
-MY PROJECT
-</h5>
-
-<h2 class="text-center mb-5">
-Project yang Pernah Saya Kerjakan
-</h2>
-
-<div class="row">
-
-<!-- ================= PROJECT 1 ================= -->
-
-<div class="col-lg-4 col-md-6 mb-4">
-
-<div class="project-card">
-
-<img src="assets/img/kepegawaian.png" class="project-img">
-
-<div class="project-body">
-
-<h3>Sistem Kepegawaian RSUD</h3>
-
-<p>
-
-Sistem informasi kepegawaian berbasis web yang digunakan
-untuk mengelola data pegawai, STR, SIP, penilaian kinerja,
-dan supervisi.
-
-</p>
-
-<div class="badge-group">
-
-<span>PHP</span>
-
-<span>MySQL</span>
-
-<span>Bootstrap</span>
-
-<span>WordPress</span>
-
-</div>
-
-<div class="project-footer">
-
-<small>📅 2024 - Sekarang</small>
-
-</div>
-
-<div class="project-btn">
-
-<a href="project-kepegawaian.html" class="btn-project">
-Detail Project
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-
-
-    <!-- PROJECT 2 -->
-
-    <div class="col-lg-4 col-md-6 mb-4">
-
-<div class="project-card">
-
-<img src="assets/img/etik.png" class="project-img">
-
-<div class="project-body">
-
-<h3>Komite Etik Penelitian</h3>
-
-<p>
-
-Website pengajuan proposal penelitian,
-review etik, upload dokumen,
-dan monitoring status penelitian.
-
-</p>
-
-<div class="badge-group">
-
-<span>PHP</span>
-
-<span>MySQL</span>
-
-<span>Bootstrap</span>
-
-</div>
-
-<div class="project-footer">
-
-<small>📅 2023</small>
-
-</div>
-
-<div class="project-btn">
-
-<a href="project-etik.html" class="btn-project">
-
-Detail Project
-
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-
-
-    <!-- PROJECT 3 -->
-
-    <div class="col-lg-4 col-md-6 mb-4">
-
-<div class="project-card">
-
-<img src="assets/img/askab.png" class="project-img">
-
-<div class="project-body">
-
-<h3>Website ASKAB PSSI</h3>
-
-<p>
-
-Website organisasi sepak bola Kabupaten Sampang
-yang memuat berita, klub, wasit,
-dan profil pelatih.
-
-</p>
-
-<div class="badge-group">
-
-<span>WordPress</span>
-
-<span>PHP</span>
-
-<span>CSS</span>
-
-</div>
-
-<div class="project-footer">
-
-<small>📅 2025</small>
-
-</div>
-
-<div class="project-btn">
-
-<a href="project-askab.html" class="btn-project">
-
-Detail Project
-
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<!--==================== SKILLS ====================-->
-
-<section class="skills" id="skills">
-
-    <div class="container">
-
-        <h5 class="section-title text-center">
-            MY SKILLS
-        </h5>
-
-        <h2 class="text-center mb-5">
-            Keahlian & Teknologi
-        </h2>
-
-        <div class="skills-wrapper">
-
-            <!-- KIRI -->
-
-            <div class="skills-left">
-
-                <h3>Frontend Development</h3>
-
-                <div class="skill" >
-                    <div class="skill-info" >
-                        <span>HTML5</span>
-                        <span class="counter">95%</span>
-                    </div>
-                    
-                    <div class="progress">
-                        <div class="progress-bar" data-width="95"></div>
-                    </div>
-                </div>
-
-                <div class="skill">
-                    <div class="skill-info">
-                        <span>CSS3</span>
-                        <span class="counter">90%</span>
-                    </div>
-                    
-                    <div class="progress">
-                        <div class="progress-bar" data-width="90"></div>
-                    </div>
-                </div>
-
-                <div class="skill">
-                    <div class="skill-info">
-                        <span>Bootstrap</span>
-                        <span class="counter">90%</span>
-                    </div>
-                    
-                    <div class="progress">
-                        <div class="progress-bar" data-width="90"></div>
-                    </div>
-                </div>
-
-                <div class="skill">
-                    <div class="skill-info">
-                        <span>JavaScript</span>
-                        <span class="counter">85%</span>
-                    </div>
-                    
-                    <div class="progress">
-                        <div class="progress-bar" data-width="85"></div>
-                    </div>
-                </div>
-
-                <h3 style="margin-top:50px;">Backend Development</h3>
-
-                <div class="skill">
-                    <div class="skill-info">
-                        <span>PHP</span>
-                        <span class="counter">95%</span>
-                    </div>
-                    
-                    <div class="progress">
-                        <div class="progress-bar" data-width="95"></div>
-                    </div>
-                </div>
-
-                <div class="skill">
-                    <div class="skill-info">
-                        <span>MySQL</span>
-                        <span class="counter">95%</span>
-                    </div>
-                    
-                    <div class="progress">
-                        <div class="progress-bar" data-width="95"></div>
-                    </div>
-                </div>
-
-                <div class="skill">
-                    <div class="skill-info">
-                        <span>WordPress</span>
-                        <span class="counter">95%</span>
-                    </div>
-                    
-                    <div class="progress">
-                        <div class="progress-bar" data-width="95"></div>
-                    </div>
-                </div>
-
-                <div class="skill">
-                    <div class="skill-info">
-                        <span>Git</span>
-                        <span class="counter">80%</span>
-                    </div>
-                    
-                    <div class="progress">
-                        <div class="progress-bar" data-width="80"></div>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- KANAN -->
-
-            <div class="skills-right">
-
-                <div class="tech-card">🐘 PHP</div>
-
-                <div class="tech-card">🗄️ MySQL</div>
-
-                <div class="tech-card">🌐 HTML5</div>
-
-                <div class="tech-card">🎨 CSS3</div>
-
-                <div class="tech-card">⚡ JavaScript</div>
-
-                <div class="tech-card">🅱 Bootstrap</div>
-
-                <div class="tech-card">📝 WordPress</div>
-
-                <div class="tech-card">🔧 Git</div>
-
-            </div>
-
-        </div>
-
+<section id="project">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <div class="eyebrow">~/projects</div>
+      <h2>Project yang Pernah Saya Kerjakan</h2>
     </div>
 
-</section>
+    <div class="project-grid">
 
-<!--==================== EXPERIENCE ====================-->
-
-<section class="experience" id="experience">
-
-<div class="container">
-
-<h5 class="section-title text-center">
-    MY EXPERIENCE
-</h5>
-
-<h2 class="text-center mb-5">
-    Pengalaman Kerja
-</h2>
-
-<div class="timeline">
-
-    <!-- EXPERIENCE 1 -->
-
-    <div class="timeline-item">
-
-        <div class="timeline-dot"></div>
-
-        <div class="timeline-content">
-
-            <span class="year">
-                2022 - Sekarang
-            </span>
-
-            <h3>IT Programmer</h3>
-
-            <h4>RSUD dr. Mohammad Zyn Kab. Sampang</h4>
-
-            <p>
-                Bertanggung jawab dalam pengembangan dan maintenance
-                berbagai sistem informasi rumah sakit.
-            </p>
-
-            <ul>
-
-                <li>✔ Sistem Informasi Kepegawaian</li>
-
-                <li>✔ SIMRS</li>
-
-                <li>✔ Rekam Medis Elektronik (eRM)</li>
-
-                <li>✔ Billing Rumah Sakit</li>
-
-                <li>✔ Database MySQL</li>
-
-                <li>✔ Website Internal</li>
-
-                <li>✔ Maintenance Server</li>
-
-                <li>✔ Integrasi Sistem</li>
-
-            </ul>
-
+      <div class="pcard reveal">
+        <div class="pcard-media"><img src="assets/img/kepegawaian.png" alt="Sistem Kepegawaian RSUD"></div>
+        <div class="pcard-body">
+          <div class="pcard-top"><span>REC // 01</span><span class="status"><i></i>ONGOING</span></div>
+          <h3>Sistem Kepegawaian RSUD</h3>
+          <p>Sistem informasi kepegawaian berbasis web untuk mengelola data pegawai, STR, SIP, penilaian kinerja, dan supervisi.</p>
+          <div class="badges"><span>PHP</span><span>MySQL</span><span>Bootstrap</span><span>WordPress</span></div>
+          <div class="pcard-foot">
+            <small>2024 &ndash; Sekarang</small>
+            <a href="project-kepegawaian.html">Detail <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
         </div>
+      </div>
+
+      <div class="pcard reveal">
+        <div class="pcard-media"><img src="assets/img/etik.png" alt="Komite Etik Penelitian"></div>
+        <div class="pcard-body">
+          <div class="pcard-top"><span>REC // 02</span><span class="status"><i></i>LIVE</span></div>
+          <h3>Komite Etik Penelitian</h3>
+          <p>Website pengajuan proposal penelitian, review etik, upload dokumen, dan monitoring status penelitian.</p>
+          <div class="badges"><span>PHP</span><span>MySQL</span><span>Bootstrap</span></div>
+          <div class="pcard-foot">
+            <small>2023</small>
+            <a href="project-etik.html">Detail <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pcard reveal">
+        <div class="pcard-media"><img src="assets/img/askab.png" alt="Website ASKAB PSSI"></div>
+        <div class="pcard-body">
+          <div class="pcard-top"><span>REC // 03</span><span class="status"><i></i>LIVE</span></div>
+          <h3>Website ASKAB PSSI</h3>
+          <p>Website organisasi sepak bola Kabupaten Sampang yang memuat berita, klub, wasit, dan profil pelatih.</p>
+          <div class="badges"><span>WordPress</span><span>PHP</span><span>CSS</span></div>
+          <div class="pcard-foot">
+            <small>2025</small>
+            <a href="project-askab.html">Detail <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
 
     </div>
-
-
-
-    <!-- EXPERIENCE 2 -->
-
-    <div class="timeline-item">
-
-        <div class="timeline-dot"></div>
-
-        <div class="timeline-content">
-
-            <span class="year">
-                2018 - 2019
-            </span>
-
-            <h3>Graphic Designer</h3>
-
-            <h4>PT Visimage Surabaya</h4>
-
-            <p>
-                Mendesain berbagai media promosi cetak dan digital.
-            </p>
-
-            <ul>
-
-                <li>✔ Banner</li>
-
-                <li>✔ Baliho</li>
-
-                <li>✔ Brosur</li>
-
-                <li>✔ Desain Percetakan</li>
-
-            </ul>
-
-        </div>
-
-    </div>
-
-</div>
-
-</div>
-
+  </div>
 </section>
 
-<!--==================== EDUCATION ====================-->
-
-<section class="education" id="education">
-
-<div class="container">
-
-    <h5 class="section-title text-center">
-        MY EDUCATION
-    </h5>
-
-    <h2 class="text-center mb-5">
-        Riwayat Pendidikan
-    </h2>
-
-    <div class="education-grid">
-
-        <!-- CARD 1 -->
-
-        <div class="education-card">
-
-            <div class="edu-icon">
-                🎓
-            </div>
-
-            <span class="edu-year">
-                2019 - 2021
-            </span>
-
-            <h3>
-                Institut Teknologi Nasional Malang
-            </h3>
-
-            <h4>
-                S1 Teknik Informatika
-            </h4>
-
-            <p>
-                Mempelajari pengembangan perangkat lunak,
-                database, pemrograman web, jaringan komputer,
-                analisis sistem serta rekayasa perangkat lunak.
-            </p>
-
-        </div>
-
-
-
-        <!-- CARD 2 -->
-
-        <div class="education-card">
-
-            <div class="edu-icon">
-                🎓
-            </div>
-
-            <span class="edu-year">
-                2015 - 2018
-            </span>
-
-            <h3>
-                Universitas Trunojoyo Madura
-            </h3>
-
-            <h4>
-                D3 Teknik Multimedia & Jaringan
-            </h4>
-
-            <p>
-                Mempelajari multimedia, desain grafis,
-                jaringan komputer, pemrograman dasar,
-                serta administrasi server.
-            </p>
-
-        </div>
-
+<!-- ================= SKILLS ================= -->
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <div class="eyebrow">~/skills</div>
+      <h2>Keahlian &amp; Teknologi</h2>
     </div>
 
-</div>
+    <div class="skills-wrap">
+      <div class="reveal">
 
+        <div class="skill-group">
+          <h3>FRONTEND DEVELOPMENT</h3>
+
+          <div class="skill">
+            <div class="skill-info"><span>HTML5</span><span class="val">95%</span></div>
+            <div class="meter"><div class="meter-fill" data-width="95"></div></div>
+          </div>
+          <div class="skill">
+            <div class="skill-info"><span>CSS3</span><span class="val">90%</span></div>
+            <div class="meter"><div class="meter-fill" data-width="90"></div></div>
+          </div>
+          <div class="skill">
+            <div class="skill-info"><span>Bootstrap</span><span class="val">90%</span></div>
+            <div class="meter"><div class="meter-fill" data-width="90"></div></div>
+          </div>
+          <div class="skill">
+            <div class="skill-info"><span>JavaScript</span><span class="val">85%</span></div>
+            <div class="meter"><div class="meter-fill" data-width="85"></div></div>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>BACKEND DEVELOPMENT</h3>
+
+          <div class="skill">
+            <div class="skill-info"><span>PHP</span><span class="val">95%</span></div>
+            <div class="meter"><div class="meter-fill" data-width="95"></div></div>
+          </div>
+          <div class="skill">
+            <div class="skill-info"><span>MySQL</span><span class="val">95%</span></div>
+            <div class="meter"><div class="meter-fill" data-width="95"></div></div>
+          </div>
+          <div class="skill">
+            <div class="skill-info"><span>WordPress</span><span class="val">95%</span></div>
+            <div class="meter"><div class="meter-fill" data-width="95"></div></div>
+          </div>
+          <div class="skill">
+            <div class="skill-info"><span>Git</span><span class="val">80%</span></div>
+            <div class="meter"><div class="meter-fill" data-width="80"></div></div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="tech-stack reveal">
+        <div class="tech-tile"><span class="ic">🐘</span>PHP</div>
+        <div class="tech-tile"><span class="ic">🗄️</span>MySQL</div>
+        <div class="tech-tile"><span class="ic">🌐</span>HTML5</div>
+        <div class="tech-tile"><span class="ic">🎨</span>CSS3</div>
+        <div class="tech-tile"><span class="ic">⚡</span>JavaScript</div>
+        <div class="tech-tile"><span class="ic">🅱️</span>Bootstrap</div>
+        <div class="tech-tile"><span class="ic">📝</span>WordPress</div>
+        <div class="tech-tile"><span class="ic">🔧</span>Git</div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!--==================== CONTACT ====================-->
-
-<section class="contact" id="contact">
-
-    <div class="container">
-
-        <h5 class="section-title text-center">
-            CONTACT
-        </h5>
-
-        <h2 class="text-center mb-3">
-            Mari Berkolaborasi
-        </h2>
-
-        <p class="contact-desc text-center">
-            Saya terbuka untuk peluang kerja sebagai Full Stack Web Developer,
-            Web Programmer, maupun freelance project.
-            Jangan ragu untuk menghubungi saya.
-        </p>
-
-        <div class="contact-grid">
-
-            <!-- EMAIL -->
-
-            <div class="contact-card">
-
-                <i class="fa-solid fa-envelope"></i>
-
-                <h4>Email</h4>
-
-                <p>
-                    reihanjr52@gmail.com
-                </p>
-
-            </div>
-
-            <!-- WA -->
-
-            <div class="contact-card">
-
-                <i class="fa-brands fa-whatsapp"></i>
-
-                <h4>WhatsApp</h4>
-
-                <p>
-                    082334409039
-                </p>
-
-            </div>
-
-            <!-- IG -->
-
-            <div class="contact-card">
-
-                <i class="fa-brands fa-instagram"></i>
-
-                <h4>Instagram</h4>
-
-                <p>
-                    @reeyyyyyyy7
-                </p>
-
-            </div>
-
-            <!-- LINKEDIN -->
-
-            <div class="contact-card">
-
-                <i class="fa-brands fa-linkedin"></i>
-
-                <h4>LinkedIn</h4>
-
-                <p>
-                    Rehadian Teja Sukmana Putra
-                </p>
-
-            </div>
-
-            <!-- LOKASI -->
-
-            <div class="contact-card">
-
-                <i class="fa-solid fa-location-dot"></i>
-
-                <h4>Lokasi</h4>
-
-                <p>
-                    Sampang, Jawa Timur
-                </p>
-
-            </div>
-
-        </div>
-
-        <div class="contact-button">
-
-            <a href="https://wa.me/6282334409039"
-               target="_blank"
-               class="btn btn-success">
-
-                <i class="fa-brands fa-whatsapp"></i>
-
-                Hubungi Saya
-
-            </a>
-
-            <a href="assets/CV Rehadian.pdf"
-               class="btn btn-primary"
-               target="_blank">
-
-                <i class="fa-solid fa-download"></i>
-
-                Download CV
-
-            </a>
-
-        </div>
-
+<!-- ================= EXPERIENCE ================= -->
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <div class="eyebrow">~/experience</div>
+      <h2>Pengalaman Kerja</h2>
     </div>
 
+    <div class="timeline">
+
+      <div class="t-item reveal">
+        <div class="t-dot"></div>
+        <span class="t-year">2022 &ndash; Sekarang</span>
+        <h3>IT Programmer</h3>
+        <h4>RSUD dr. Mohammad Zyn Kab. Sampang</h4>
+        <p class="desc">Bertanggung jawab dalam pengembangan dan maintenance berbagai sistem informasi rumah sakit.</p>
+        <ul class="t-tags">
+          <li>Sistem Informasi Kepegawaian</li>
+          <li>SIMRS</li>
+          <li>Rekam Medis Elektronik (eRM)</li>
+          <li>Billing Rumah Sakit</li>
+          <li>Database MySQL</li>
+          <li>Website Internal</li>
+          <li>Maintenance Server</li>
+          <li>Integrasi Sistem</li>
+        </ul>
+      </div>
+
+      <div class="t-item past reveal">
+        <div class="t-dot"></div>
+        <span class="t-year">2018 &ndash; 2019</span>
+        <h3>Graphic Designer</h3>
+        <h4>PT Visimage Surabaya</h4>
+        <p class="desc">Mendesain berbagai media promosi cetak dan digital.</p>
+        <ul class="t-tags">
+          <li>Banner</li>
+          <li>Baliho</li>
+          <li>Brosur</li>
+          <li>Desain Percetakan</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
 </section>
 
-<!--==================== FOOTER ====================-->
+<!-- ================= EDUCATION ================= -->
+<section id="education">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <div class="eyebrow">~/education</div>
+      <h2>Riwayat Pendidikan</h2>
+    </div>
 
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <span class="edu-year">2019 &ndash; 2021</span>
+        <h3>Institut Teknologi Nasional Malang</h3>
+        <h4>S1 Teknik Informatika</h4>
+        <p>Mempelajari pengembangan perangkat lunak, database, pemrograman web, jaringan komputer, analisis sistem serta rekayasa perangkat lunak.</p>
+      </div>
+
+      <div class="edu-card reveal">
+        <span class="edu-year">2015 &ndash; 2018</span>
+        <h3>Universitas Trunojoyo Madura</h3>
+        <h4>D3 Teknik Multimedia &amp; Jaringan</h4>
+        <p>Mempelajari multimedia, desain grafis, jaringan komputer, pemrograman dasar, serta administrasi server.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-inner reveal">
+      <div class="eyebrow">~/contact</div>
+      <h2 style="margin-bottom:16px;">Mari Berkolaborasi</h2>
+      <p>Saya terbuka untuk peluang kerja sebagai Full Stack Web Developer, Web Programmer, maupun freelance project. Jangan ragu untuk menghubungi saya.</p>
+    </div>
+
+    <div class="contact-grid reveal">
+      <div class="ccard"><i class="fa-solid fa-envelope"></i><h4>Email</h4><p>reihanjr52@gmail.com</p></div>
+      <div class="ccard"><i class="fa-brands fa-whatsapp"></i><h4>WhatsApp</h4><p>082334409039</p></div>
+      <div class="ccard"><i class="fa-brands fa-instagram"></i><h4>Instagram</h4><p>@reeyyyyyyy7</p></div>
+      <div class="ccard"><i class="fa-brands fa-linkedin"></i><h4>LinkedIn</h4><p>Rehadian Teja S. P.</p></div>
+      <div class="ccard"><i class="fa-solid fa-location-dot"></i><h4>Lokasi</h4><p>Sampang, Jawa Timur</p></div>
+    </div>
+
+    <div class="contact-btns reveal">
+      <a href="https://wa.me/6282334409039" target="_blank" class="btn btn-solid"><i class="fa-brands fa-whatsapp"></i> Hubungi Saya</a>
+      <a href="assets/CV Rehadian.pdf" target="_blank" class="btn btn-ghost"><i class="fa-solid fa-download"></i> Download CV</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
 <footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo">REY</div>
+        <h5>Full Stack Web Developer</h5>
+        <p>Saya mengembangkan aplikasi web modern berbasis PHP, MySQL, JavaScript, Bootstrap dan WordPress untuk rumah sakit, instansi pemerintah maupun perusahaan.</p>
+      </div>
 
-    <div class="container">
+      <div class="footer-col">
+        <h4>QUICK LINKS</h4>
+        <ul class="footer-menu">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#project">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
 
-        <div class="row">
-
-            <!-- KOLOM 1 -->
-
-            <div class="col-lg-5">
-
-                <h2 class="footer-logo">
-                    REY
-                </h2>
-
-                <h5>
-                    Full Stack Web Developer
-                </h5>
-
-                <p>
-
-                    Saya mengembangkan aplikasi web modern
-                    berbasis PHP, MySQL, JavaScript,
-                    Bootstrap dan WordPress untuk rumah sakit,
-                    instansi pemerintah maupun perusahaan.
-
-                </p>
-
-            </div>
-
-            <!-- KOLOM 2 -->
-
-            <div class="col-lg-3">
-
-                <h4>
-                    Quick Links
-                </h4>
-
-                <ul class="footer-menu">
-
-                    <li><a href="#home">Home</a></li>
-
-                    <li><a href="#about">About</a></li>
-
-                    <li><a href="#project">Projects</a></li>
-
-                    <li><a href="#skills">Skills</a></li>
-
-                    <li><a href="#experience">Experience</a></li>
-
-                    <li><a href="#education">Education</a></li>
-
-                    <li><a href="#contact">Contact</a></li>
-
-                </ul>
-
-            </div>
-
-            <!-- KOLOM 3 -->
-
-            <div class="col-lg-4">
-
-                <h4>
-                    Contact Info
-                </h4>
-
-                <p>
-
-                    <i class="fa-solid fa-envelope"></i>
-
-                    reihanjr52@gmail.com
-
-                </p>
-
-                <p>
-
-                    <i class="fa-brands fa-whatsapp"></i>
-
-                    082334409039
-
-                </p>
-
-                <p>
-
-                    <i class="fa-brands fa-linkedin"></i>
-
-                    Rehadian Teja Sukmana Putra
-
-                </p>
-
-            </div>
-
-        </div>
-
-        <hr>
-
-        <div class="copyright">
-
-            © 2026 Rehadian Teja Sukmana Putra.
-            All Rights Reserved.
-
-        </div>
-
+      <div class="footer-col">
+        <h4>CONTACT INFO</h4>
+        <div class="contact-line"><i class="fa-solid fa-envelope"></i>reihanjr52@gmail.com</div>
+        <div class="contact-line"><i class="fa-brands fa-whatsapp"></i>082334409039</div>
+        <div class="contact-line"><i class="fa-brands fa-linkedin"></i>Rehadian Teja Sukmana Putra</div>
+      </div>
     </div>
 
+    <div class="footer-bottom">© 2026 Rehadian Teja Sukmana Putra. All Rights Reserved.</div>
+  </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
-
-<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-
 <script>
+// mobile nav toggle
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
 
-AOS.init();
+// typing effect
+const roles = ["Full Stack Web Developer", "SIMRS Developer", "WordPress Developer", "Problem Solver"];
+const typingEl = document.getElementById('typing');
+let ri = 0, ci = 0, deleting = false;
 
-</script>
-<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+function typeLoop(){
+  const current = roles[ri];
+  if(!deleting){
+    ci++;
+    typingEl.textContent = current.slice(0, ci);
+    if(ci === current.length){ deleting = true; setTimeout(typeLoop, 1400); return; }
+  } else {
+    ci--;
+    typingEl.textContent = current.slice(0, ci);
+    if(ci === 0){ deleting = false; ri = (ri + 1) % roles.length; }
+  }
+  setTimeout(typeLoop, deleting ? 40 : 75);
+}
+typeLoop();
 
-<script>
+// scroll reveal
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const revealEls = document.querySelectorAll('.reveal');
+if(prefersReduced){
+  revealEls.forEach(el => el.classList.add('in-view'));
+} else {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in-view');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+}
 
-AOS.init({
+// skill meter fill on view
+const meters = document.querySelectorAll('.meter-fill');
+const meterIO = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.style.width = entry.target.dataset.width + '%';
+      meterIO.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.4 });
+meters.forEach(m => meterIO.observe(m));
 
-duration:1000,
-once:true,
-offset:100,
-easing:'ease-in-out'
-
+// navbar border on scroll
+const nav = document.querySelector('.navbar');
+window.addEventListener('scroll', () => {
+  nav.style.borderBottomColor = window.scrollY > 30 ? 'var(--border)' : 'var(--border-soft)';
 });
-
 </script>
-<script src="assets/js/script.js"></script>
-<script src="assets/js/header.js"></script>
 
 <script type="application/ld+json">
 {
@@ -1013,5 +782,4 @@ easing:'ease-in-out'
 </script>
 
 </body>
-
 </html>

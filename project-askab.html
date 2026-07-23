@@ -1,305 +1,319 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
-
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>Project - PSSI Sampang</title>
-
-<link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="assets/css/project.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website ASKAB PSSI Kabupaten Sampang | Rehadian Teja Sukmana Putra</title>
+<meta name="description" content="Studi kasus website resmi ASKAB PSSI Kabupaten Sampang — berita, profil klub, wasit, pelatih, dan klasemen kompetisi berbasis WordPress.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
+<style>
+:root{
+  --bg:#0a1119;
+  --bg-alt:#0d1622;
+  --panel:#101c2b;
+  --panel-2:#0c1622;
+  --border:#1e3145;
+  --border-soft:#16273a;
+  --cyan:#4fd8c4;
+  --cyan-dim:rgba(79,216,196,.14);
+  --amber:#f2a93b;
+  --amber-dim:rgba(242,169,59,.14);
+  --rose:#ff6b6b;
+  --text:#e8edf3;
+  --muted:#8398ad;
+  --muted-2:#5a6f84;
+  --mono:'Space Mono','Courier New',monospace;
+  --sans:'Plus Jakarta Sans',-apple-system,sans-serif;
+  --maxw:1160px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important;}
+}
+body{
+  background:var(--bg); color:var(--text); font-family:var(--sans);
+  font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0;
+  background-image:
+    linear-gradient(rgba(79,216,196,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(79,216,196,.035) 1px, transparent 1px);
+  background-size:42px 42px; pointer-events:none; z-index:0;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 0%, transparent 70%);
+}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px; position:relative; z-index:1;}
+a{color:inherit; text-decoration:none;}
+img{max-width:100%; display:block;}
+h1,h2,h3{font-weight:700; letter-spacing:-0.01em; line-height:1.18;}
+::selection{background:var(--cyan); color:#031510;}
+:focus-visible{outline:2px solid var(--cyan); outline-offset:3px;}
+
+.eyebrow{
+  font-family:var(--mono); font-size:12.5px; letter-spacing:.04em; color:var(--cyan);
+  display:inline-flex; align-items:center; gap:9px; margin-bottom:16px;
+}
+.eyebrow::before{content:""; width:16px; height:1px; background:var(--cyan); opacity:.6;}
+
+.pulse-dot{width:8px; height:8px; border-radius:50%; background:var(--cyan); position:relative; flex-shrink:0;}
+.pulse-dot::after{content:""; position:absolute; inset:-5px; border-radius:50%; border:1px solid var(--cyan); animation:pulseRing 2.2s ease-out infinite;}
+@keyframes pulseRing{0%{transform:scale(.5); opacity:.9;} 100%{transform:scale(1.9); opacity:0;}}
+
+.reveal{opacity:0; transform:translateY(20px); transition:opacity .7s ease, transform .7s ease;}
+.reveal.in-view{opacity:1; transform:translateY(0);}
+
+/* ---------- topbar ---------- */
+.topbar{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  background:rgba(9,15,22,.78); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border-soft); height:64px; display:flex; align-items:center;
+}
+.topbar .wrap{display:flex; align-items:center; justify-content:space-between; width:100%;}
+.back-link{
+  font-family:var(--mono); font-size:13px; color:var(--muted); display:flex; align-items:center; gap:9px;
+  transition:color .2s ease;
+}
+.back-link:hover{color:var(--cyan);}
+.topbar .brand{font-family:var(--mono); font-size:14px; color:var(--muted-2);}
+.topbar .brand span{color:var(--cyan);}
+
+/* ---------- hero ---------- */
+.hero-project{padding:150px 0 90px; border-bottom:1px solid var(--border-soft);}
+.hero-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:center;}
+.status-row{display:flex; align-items:center; gap:10px; font-family:var(--mono); font-size:12.5px; color:var(--cyan); margin-bottom:22px;}
+.hero-left h1{font-size:clamp(30px,4.2vw,46px); margin-bottom:20px;}
+.hero-left p{color:var(--muted); font-size:16px; max-width:520px; margin-bottom:8px;}
+.hero-right{border:1px solid var(--border); background:var(--panel); position:relative; overflow:hidden;}
+.hero-right::before{content:""; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--cyan),var(--amber)); z-index:2;}
+.hero-right img{width:100%; height:100%; object-fit:cover; display:block;}
+
+/* ---------- sections ---------- */
+section.section{padding:90px 0; border-bottom:1px solid var(--border-soft);}
+section.section.dark{background:var(--bg-alt);}
+.section h2{font-size:clamp(24px,3vw,32px); margin-bottom:30px;}
+.section > .wrap > p{color:var(--muted); font-size:16px; max-width:760px;}
+
+/* ---------- info grid (spec cards) ---------- */
+.info-grid{display:grid; grid-template-columns:repeat(6,1fr); gap:1px; background:var(--border);}
+.info-grid .card{background:var(--panel); padding:26px 20px; position:relative;}
+.info-grid .card::before{content:""; position:absolute; top:0; left:0; width:20px; height:2px; background:var(--cyan);}
+.info-grid .card h3{
+  font-family:var(--mono); font-size:11px; letter-spacing:.05em; color:var(--muted-2);
+  text-transform:uppercase; margin-bottom:10px; font-weight:400;
+}
+.info-grid .card p{font-size:15px; color:var(--text); font-weight:600;}
+
+/* ---------- feature grid ---------- */
+.feature-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border);}
+.feature{
+  background:var(--panel); padding:24px 20px; font-size:14.5px; color:var(--text);
+  display:flex; align-items:center; gap:10px;
+}
+.section.dark .feature{background:#0a1420;}
+
+/* ---------- tech badges ---------- */
+.tech{display:flex; flex-wrap:wrap; gap:10px;}
+.tech span{
+  font-family:var(--mono); font-size:12.5px; color:var(--amber);
+  border:1px solid rgba(242,169,59,.35); background:var(--amber-dim);
+  padding:8px 16px; border-radius:20px;
+}
+
+/* ---------- screenshot ---------- */
+.preview{border:1px solid var(--border); width:100%;}
+
+/* ---------- footer ---------- */
+footer{padding:44px 0; text-align:center;}
+footer p{font-family:var(--mono); font-size:12px; color:var(--muted-2);}
+
+/* ---------- responsive ---------- */
+@media (max-width:991px){
+  .hero-grid{grid-template-columns:1fr; gap:36px;}
+  .info-grid{grid-template-columns:repeat(3,1fr);}
+  .feature-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media (max-width:576px){
+  .info-grid{grid-template-columns:repeat(2,1fr);}
+  .feature-grid{grid-template-columns:1fr;}
+  .hero-project{padding:120px 0 60px;}
+  section.section{padding:60px 0;}
+}
+</style>
 </head>
+
 <body>
 
-<div class="back-button">
-    <a href="index.html#project">
-        ← Kembali ke Portfolio
-    </a>
+<div class="topbar">
+  <div class="wrap">
+    <a href="index.html#project" class="back-link"><i class="fa-solid fa-arrow-left"></i> Kembali ke Portfolio</a>
+    <span class="brand">rehadian<span>.dev</span></span>
+  </div>
 </div>
 
+<!-- ================= HERO ================= -->
 <section class="hero-project">
-
-<div class="container hero-grid">
-
-<div class="hero-left">
-
-<span class="project-category">
-WEBSITE ORGANISASII
-</span>
-
-<h1>
-Website ASKAB PSSI Kabupaten Sampang
-</h1>
-
-<p>
-
-Website resmi ASKAB PSSI Kabupaten Sampang yang digunakan
-untuk menyajikan informasi organisasi, berita sepak bola,
-profil klub binaan, profil pelatih, wasit,
-serta klasemen kompetisi secara online.
-
-</p>
-
-</div>
-
-<div class="hero-right">
-
-<img src="assets/img/askab.png" alt="Website ASKAB">
-
-</div>
-
-</div>
-
+  <div class="wrap hero-grid">
+    <div class="hero-left reveal">
+      <div class="status-row"><span class="pulse-dot"></span> REC // 03 &mdash; WEBSITE ORGANISASI</div>
+      <h1>Website ASKAB PSSI Kabupaten Sampang</h1>
+      <p>
+        Website resmi ASKAB PSSI Kabupaten Sampang yang digunakan untuk menyajikan informasi
+        organisasi, berita sepak bola, profil klub binaan, profil pelatih, wasit, serta klasemen
+        kompetisi secara online.
+      </p>
+    </div>
+    <div class="hero-right reveal">
+      <img src="assets/img/askab.png" alt="Tampilan Website ASKAB PSSI Kabupaten Sampang">
+    </div>
+  </div>
 </section>
 
+<!-- ================= OVERVIEW ================= -->
 <section id="overview" class="section">
-
-<div class="container">
-
-<h2>Overview</h2>
-
-<p>
-
-Website ini dibangun sebagai media informasi resmi
-ASKAB PSSI Kabupaten Sampang agar masyarakat,
-pelatih, pemain, dan klub dapat memperoleh informasi
-terbaru mengenai kegiatan sepak bola daerah secara
-online.
-
-Selain sebagai media informasi,
-website ini juga menjadi sarana publikasi organisasi
-dan dokumentasi kegiatan.
-
-</p>
-
-</div>
-
+  <div class="wrap reveal">
+    <div class="eyebrow">~/overview</div>
+    <h2>Overview</h2>
+    <p>
+      Website ini dibangun sebagai media informasi resmi ASKAB PSSI Kabupaten Sampang agar
+      masyarakat, pelatih, pemain, dan klub dapat memperoleh informasi terbaru mengenai kegiatan
+      sepak bola daerah secara online. Selain sebagai media informasi, website ini juga menjadi
+      sarana publikasi organisasi dan dokumentasi kegiatan.
+    </p>
+  </div>
 </section>
 
+<!-- ================= INFO GRID ================= -->
 <section class="section">
-
-<div class="container">
-
-<div class="info-grid">
-
-<div class="card">
-
-<h3>Role</h3>
-
-<p>Full Stack Web Developer</p>
-
-</div>
-
-<div class="card">
-
-<h3>Company</h3>
-
-<p>ASKAB PSSI Kabupaten Sampang</p>
-
-</div>
-
-<div class="card">
-
-<h3>Status</h3>
-
-<p>Production</p>
-
-</div>
-
-<div class="card">
-
-<h3>CMS</h3>
-
-<p>WordPress</p>
-
-</div>
-
-<div class="card">
-
-<h3>Duration</h3>
-
-<p>2024</p>
-
-</div>
-
-<div class="card">
-
-<h3>Visitors</h3>
-
-<p>Public Website</p>
-
-</div>
-
-</div>
-
-</div>
-
+  <div class="wrap reveal">
+    <div class="info-grid">
+      <div class="card"><h3>Role</h3><p>Full Stack Web Developer</p></div>
+      <div class="card"><h3>Company</h3><p>ASKAB PSSI Kab. Sampang</p></div>
+      <div class="card"><h3>Status</h3><p>Production</p></div>
+      <div class="card"><h3>CMS</h3><p>WordPress</p></div>
+      <div class="card"><h3>Duration</h3><p>2024</p></div>
+      <div class="card"><h3>Visitors</h3><p>Public Website</p></div>
+    </div>
+  </div>
 </section>
 
+<!-- ================= PROBLEM ================= -->
 <section class="section dark">
-
-<div class="container">
-
-<h2>Problem</h2>
-
-<div class="feature-grid">
-
-<div class="feature">
-⚽ Informasi sulit diakses masyarakat
-</div>
-
-<div class="feature">
-📰 Berita belum terpublikasi dengan baik
-</div>
-
-<div class="feature">
-🏆 Data klub dan pelatih belum terdokumentasi
-</div>
-
-<div class="feature">
-📊 Klasemen kompetisi masih manual
-</div>
-
-</div>
-
-</div>
-
+  <div class="wrap reveal">
+    <div class="eyebrow">~/problem</div>
+    <h2>Problem</h2>
+    <div class="feature-grid">
+      <div class="feature">⚽ Informasi sulit diakses masyarakat</div>
+      <div class="feature">📰 Berita belum terpublikasi dengan baik</div>
+      <div class="feature">🏆 Data klub dan pelatih belum terdokumentasi</div>
+      <div class="feature">📊 Klasemen kompetisi masih manual</div>
+    </div>
+  </div>
 </section>
 
+<!-- ================= SOLUTION ================= -->
 <section class="section">
-
-<div class="container">
-
-<h2>Solution</h2>
-
-<p>
-
-Saya membangun website organisasi berbasis WordPress
-yang memungkinkan administrator mengelola berita,
-profil klub, profil wasit, profil pelatih,
-galeri kegiatan, hingga klasemen kompetisi
-melalui dashboard yang mudah digunakan.
-
-</p>
-
-</div>
-
+  <div class="wrap reveal">
+    <div class="eyebrow">~/solution</div>
+    <h2>Solution</h2>
+    <p>
+      Saya membangun website organisasi berbasis WordPress yang memungkinkan administrator
+      mengelola berita, profil klub, profil wasit, profil pelatih, galeri kegiatan, hingga
+      klasemen kompetisi melalui dashboard yang mudah digunakan.
+    </p>
+  </div>
 </section>
 
+<!-- ================= FITUR UTAMA ================= -->
 <section class="section">
-
-<div class="container">
-
-<h2>Fitur Utama</h2>
-
-<div class="feature-grid">
-
-<div class="feature">📰 Berita</div>
-
-<div class="feature">⚽ Klub Binaan</div>
-
-<div class="feature">👨‍🏫 Profil Pelatih</div>
-
-<div class="feature">🧑‍⚖️ Profil Wasit</div>
-
-<div class="feature">🏆 Klasemen</div>
-
-<div class="feature">📸 Galeri</div>
-
-<div class="feature">📞 Kontak</div>
-
-<div class="feature">🔍 SEO Friendly</div>
-
-</div>
-
-</div>
-
+  <div class="wrap reveal">
+    <div class="eyebrow">~/features</div>
+    <h2>Fitur Utama</h2>
+    <div class="feature-grid">
+      <div class="feature">📰 Berita</div>
+      <div class="feature">⚽ Klub Binaan</div>
+      <div class="feature">👨‍🏫 Profil Pelatih</div>
+      <div class="feature">🧑‍⚖️ Profil Wasit</div>
+      <div class="feature">🏆 Klasemen</div>
+      <div class="feature">📸 Galeri</div>
+      <div class="feature">📞 Kontak</div>
+      <div class="feature">🔍 SEO Friendly</div>
+    </div>
+  </div>
 </section>
 
+<!-- ================= TECHNOLOGY ================= -->
 <section class="section dark">
-
-<div class="container">
-
-<h2>Technology</h2>
-
-<div class="tech">
-
-<span>WordPress</span>
-
-<span>PHP</span>
-
-<span>MySQL</span>
-
-<span>HTML5</span>
-
-<span>CSS3</span>
-
-<span>JavaScript</span>
-
-<span>Elementor</span>
-
-<span>Bootstrap</span>
-
-</div>
-
-</div>
-
+  <div class="wrap reveal">
+    <div class="eyebrow">~/technology</div>
+    <h2>Technology</h2>
+    <div class="tech">
+      <span>WordPress</span>
+      <span>PHP</span>
+      <span>MySQL</span>
+      <span>HTML5</span>
+      <span>CSS3</span>
+      <span>JavaScript</span>
+      <span>Elementor</span>
+      <span>Bootstrap</span>
+    </div>
+  </div>
 </section>
 
+<!-- ================= SCREENSHOT ================= -->
 <section class="section">
-
-<div class="container">
-
-<h2>Screenshot</h2>
-
-<img class="preview" src="assets/img/askab.png">
-
-</div>
-
+  <div class="wrap reveal">
+    <div class="eyebrow">~/screenshot</div>
+    <h2>Screenshot</h2>
+    <img class="preview" src="assets/img/askab.png" alt="Screenshot Website ASKAB PSSI Kabupaten Sampang">
+  </div>
 </section>
 
+<!-- ================= HASIL ================= -->
 <section class="section">
-
-<div class="container">
-
-<h2>Hasil</h2>
-
-<div class="feature-grid">
-
-<div class="feature">✔ Website Resmi ASKAB PSSI</div>
-
-<div class="feature">✔ Publikasi Berita Online</div>
-
-<div class="feature">✔ Profil Klub Digital</div>
-
-<div class="feature">✔ Profil Wasit & Pelatih</div>
-
-<div class="feature">✔ Klasemen Kompetisi</div>
-
-<div class="feature">✔ Tampilan Responsif</div>
-
-</div>
-
-</div>
-
+  <div class="wrap reveal">
+    <div class="eyebrow">~/hasil</div>
+    <h2>Hasil</h2>
+    <div class="feature-grid">
+      <div class="feature">✔ Website Resmi ASKAB PSSI</div>
+      <div class="feature">✔ Publikasi Berita Online</div>
+      <div class="feature">✔ Profil Klub Digital</div>
+      <div class="feature">✔ Profil Wasit &amp; Pelatih</div>
+      <div class="feature">✔ Klasemen Kompetisi</div>
+      <div class="feature">✔ Tampilan Responsif</div>
+    </div>
+  </div>
 </section>
 
 <footer>
-
-<div class="container">
-
-<p>
-© 2026 Rehadian Teja Sukmana Putra
-</p>
-
-</div>
-
+  <div class="wrap">
+    <p>© 2026 Rehadian Teja Sukmana Putra</p>
+  </div>
 </footer>
+
+<script>
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const revealEls = document.querySelectorAll('.reveal');
+if(prefersReduced){
+  revealEls.forEach(el => el.classList.add('in-view'));
+} else {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in-view');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+}
+</script>
+
 </body>
 </html>
